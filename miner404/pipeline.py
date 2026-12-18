@@ -2050,8 +2050,9 @@ def run(image: bytes, seed: int, calls: ModelCalls, renderer: Renderer, plan: St
         if shipped and not stretches_whole_object(shipped) and not stretches_by_edits(shipped):
             return shipped
         return fallback_module(image)
-    return add_mid_tilt(source, image, lambda untilted: pipeline.renderer.render(untilted, MID_TILT_VIEW),
-                        (APIConnectionError, CallFailed, WitnessError, ExchangePending, RenderUnavailable, *_TD_TRANSPORT))
+    # the mid-height tilt (tiltpick.add_mid_tilt) is not applied in this build: buildings, furniture, boxes and vehicles
+    # stay level; low objects keep the wrapper's own tilt
+    return source
 
 
 ROUND_COST = {("gpt-6-astra", "high"): (494, 10313), ("gpt-6.2-sol", "xhigh"): (10712, 9125), ("gpt-6.2-sol", "high"): (748, 9575)}
